@@ -12,6 +12,7 @@ project:
     estimates and the universal finite cubic-family theorem are proved
     without any external research estimate.
 repository:
+  role: substantive-development
   url: https://github.com/nakanoh/piltz-l4-explicit-bounds
   branch: main
 sources:
@@ -22,12 +23,17 @@ sources:
     blob: 0f13aa0b89f662d2985b5c34c79483029e0b6d15
     url: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Wikipedia/PiltzDivisorProblem.lean
     declaration: PiltzDivisorProblem.piltz_divisor_problem
-    relationship: related_partial_result
+    type: other
+    location: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Wikipedia/PiltzDivisorProblem.lean
+    relationship: background
   - title: L4-Pilot-02 Theorems I and II
     archive: FC-scout-l4-pilot02-piltz-20261230.zip
     sha256: 1c62d975096dd96f61f630adb249f41d1fa58281555cc12ecae4c1489ed7430d
     path: accepted/PiltzDivisorProblem/proof.md
-    relationship: conditional_formalization
+    type: other
+    location: FC-scout-l4-pilot02-piltz-20261230.zip, accepted/PiltzDivisorProblem/proof.md
+    id: sha256:1c62d975096dd96f61f630adb249f41d1fa58281555cc12ecae4c1489ed7430d
+    relationship: formalizes
 formalization:
   language: Lean 4
   toolchain: leanprover/lean4:v4.36.0
@@ -39,6 +45,10 @@ formalization:
   permitted_axioms: [propext, Quot.sound, Classical.choice]
   proves_upstream_conjecture: false
   unconditional_results:
+    - PiltzL4.allOrderResidues
+    - PiltzL4.endpointPrecision
+    - PiltzL4.integerReduction
+    - PiltzL4.finiteCertificate
     - PiltzL4.cubic
     - PiltzL4.lower
     - PiltzL4.rankin
@@ -55,3 +65,67 @@ formalization:
     PiltzL4.fourthBudgetFromMoments: [ZetaFourth]
     PiltzL4.theoremI: [Coeffs, ZetaFourth, LargeInput, HyperbolaInputs]
     PiltzL4.theoremII: [FinitePerron, ZetaFourth, ZetaSixth]
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11N37", "11N56"]
+status:
+  scope: >-
+    SELF-CONTAINED / EXPLICIT for the all-order residue, the lower bound,
+    precision, finite reductions and polynomial family. CONDITIONAL / EXPLICIT
+    for the actual finite error and both global estimates. The comparison
+    targets are listed below and have no dependencies on local reference imports.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: PiltzL4.allOrderResidues
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: PiltzL4.endpointPrecision
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: PiltzL4.integerReduction
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: PiltzL4.finiteCertificate
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: PiltzL4.cubic
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: PiltzL4.lower
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: PiltzL4.rationalWitness
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: PiltzL4.cubicFamily
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: PiltzL4.initialError
+      file: Solution.lean
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6"]
+      framework: "Codex"
+      tool_setup: "Lean 4.36.0, Mathlib v4.36.0, leanchecker and Lake comparator"
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "CPU"
+      prompting_notes: "Formalize the two L4 estimates, separating fully established results from explicit analytic premises."
+  spend_usd: "not tracked"
+fidelity:
+  divergences: >-
+    Four hypotheses for the order-four global bound and three for the
+    higher-order global bound remain explicit. The initial interval for the
+    true fourth error uses only the coefficient enclosure. No improvement
+    of the conjectured exponent is claimed.
+review:
+  status: agent-reviewed
+  reviewers: []
+  notes: "The checked reference and the solution share mathematical arguments. No independent human review is claimed."

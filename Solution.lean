@@ -1,5 +1,6 @@
 module
 
+public import Bounds.AllOrders
 public import Bounds.Assembly
 public import Bounds.Small
 public import Bounds.Window
@@ -8,13 +9,65 @@ import Mathlib.Tactic.NormNum
 /-!
 # Explicit Piltz bounds: proved reductions and the exact analytic inputs
 
-The first eleven results require no unproved research estimate. The final
+The first fifteen results require no unproved research estimate. The final
 four results list their open analytic inputs in the statement.
 -/
 
 public section
 open Explicit
 namespace PiltzL4
+
+/-- At every positive order, the main term is x times a polynomial in log x
+with the displayed coefficients and leading coefficient 1 / n!. -/
+theorem allOrderResidues (n : ℕ) (x : ℝ) (hx : 0 < x) :
+    residueCoeff n 0 = 1 / (n.factorial : ℝ) ∧
+    (piltzMainTerm (n+1) x).re = x * ∑ j ∈ Finset.range (n+1),
+      residueCoeff n j * Real.log x ^ (n-j) :=
+  ⟨residueCoeff_zero n, residueAll n x hx⟩
+
+
+/-- Rational enclosures for the logarithm and square root at the peak
+and for their product in the normalizing weight. -/
+theorem endpointPrecision :
+    0.6931471805599453094172321 ≤ Real.log 2 ∧
+    Real.log 2 ≤ 0.6931471805599453094172322 ∧
+    1.4142135623730950488016887 ≤ Real.sqrt 2 ∧
+    Real.sqrt 2 ≤ 1.4142135623730950488016888 ∧
+    0.22627798518443245295137 < W 2 ∧ W 2 < 0.22627798518443245295138 := by
+  obtain ⟨ll, lu⟩ := log_two_fine
+  obtain ⟨sl, su⟩ := sqrt_two_fine
+  have hl : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
+  refine ⟨ll, lu, sl, su, ?_, ?_⟩
+  · refine lt_of_lt_of_le ?_
+      (mul_le_mul sl (pow_le_pow_left₀ (by norm_num) ll 5)
+        (by norm_num) (Real.sqrt_nonneg _))
+    norm_num
+  · exact lt_of_le_of_lt (mul_le_mul su (pow_le_pow_left₀ hl lu 5)
+      (pow_nonneg hl _) (by norm_num)) (by norm_num)
+
+/-- Exact quotient-block reduction in every positive order, including the
+last integer count used in the fourth-order finite cover. -/
+theorem integerReduction :
+    (∀ (k : ℕ) (x : ℝ), piltzSummatory (k + 1) x = (box k ⌊x⌋₊ : ℝ)) ∧
+    piltzSummatory 4 2999 = 405767 := by
+  constructor
+  · intro k x
+    rw [piltzSummatory, box_eq, Nat.cast_sum]
+  · norm_num [floorCount, Nat.floor_ofNat, cnt2999]
+
+/-- Integer power checks and two rational endpoint tests certify every
+real argument in the half-open interval, including its interior jumps. -/
+theorem finiteCertificate (r : ℝ) (i j m p t : ℕ)
+    (hr : 0 ≤ r) (hi₀ : 1 ≤ i) (hij : i < j)
+    (hm : 2 ^ m ≤ i ^ 128) (hp : j ^ 128 ≤ 2 ^ p) (ht : t ^ 2 ≤ i * 1000000)
+    (hu : (box 3 (j - 1) : ℝ) - i * poly 0.654 0.981 0.272 (lo m) <
+      r * ((t : ℝ) / 1000 * (lo m) ^ 5))
+    (hl : j * poly 0.655 0.982 0.273 (hi p) - (box 3 i : ℝ) <
+      r * ((t : ℝ) / 1000 * (lo m) ^ 5))
+    (a b c x : ℝ) (hc : Coeffs a b c) (hx : (i : ℝ) ≤ x) (hy : x < (j : ℝ)) :
+    |piltzSummatory 4 x - x * poly a b c (Real.log x)| < r * (Real.sqrt x * Real.log x ^ 5) :=
+  band r i j m p t (box 3 i) (box 3 (j - 1)) hr hi₀ hij hm hp ht rfl rfl hu hl hc hx hy
+
 
 /-- Recover the cubic from the pinned complex circle integral. -/
 theorem cubic (x : ℝ) (hx : 2 ≤ x) :

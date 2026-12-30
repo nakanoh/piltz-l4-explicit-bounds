@@ -1,4 +1,32 @@
+**SELF-CONTAINED / EXPLICIT** for the core results. **CONDITIONAL / EXPLICIT** for the two all-range theorems.
+
 # Explicit bounds for Piltz divisor errors in Lean 4
+
+| Declaration in `PiltzL4` | Proof status | Constants | Scope | Comparator |
+| --- | --- | --- | --- | --- |
+| `allOrderResidues` | SELF-CONTAINED | EXPLICIT | Residue polynomial and leading coefficient at every positive order | Yes |
+| `endpointPrecision` | SELF-CONTAINED | EXPLICIT | Rational enclosures for log 2, the square root of 2 and W(2) | Yes |
+| `integerReduction` | SELF-CONTAINED | EXPLICIT | Quotient-block counts at every order and the last grid count | Yes |
+| `finiteCertificate` | SELF-CONTAINED | EXPLICIT | Integer certificates for a whole real interval | Yes |
+| `cubic` | SELF-CONTAINED | EXPLICIT | Exact cubic main term for order four | Yes |
+| `lower` | SELF-CONTAINED | EXPLICIT | Necessary lower bound from the value at two | Yes |
+| `rankin` | SELF-CONTAINED | EXPLICIT | Rankin bound for the summatory function | No |
+| `counting` | SELF-CONTAINED | EXPLICIT | Uniform count estimate | No |
+| `balance` | SELF-CONTAINED | EXPLICIT | Identities for the two smoothing scales | No |
+| `tailMajorant` | SELF-CONTAINED | EXPLICIT | Three explicit bounds for the analytic majorant | No |
+| `rationalWitness` | SELF-CONTAINED | EXPLICIT | A rational example in the coefficient box | Yes |
+| `cubicFamily` | SELF-CONTAINED | EXPLICIT | Sharp finite bounds for the entire family of cubics | Yes |
+| `poleAndLow` | SELF-CONTAINED | EXPLICIT | Local pole and low-height zeta bounds | No |
+| `theoremIIWide` | SELF-CONTAINED | EXPLICIT | Theorem II where the smoothing width is at least one | No |
+| `theoremIIInitial` | SELF-CONTAINED | EXPLICIT | Theorem II up to the explicit power cutoff | No |
+| `initialError` | CONDITIONAL | EXPLICIT | True fourth error below 3000 under the coefficient enclosure | Yes |
+| `fourthBudgetFromMoments` | CONDITIONAL | EXPLICIT | Integral budget under the fourth-moment estimate | No |
+| `theoremI` | CONDITIONAL | EXPLICIT | Theorem I on the full ray under four hypotheses | No |
+| `theoremII` | CONDITIONAL | EXPLICIT | Theorem II on the full ray under three hypotheses | No |
+
+The core contains no unproved research inputs. The finite polynomial-family result quantifies over a specified coefficient box. Applying it to the derivatives of the actual zeta function requires a separate enclosure.
+
+## Global estimates and current limits
 
 The main **unconditional** error estimate is uniform in every integer order
 $k\ge5$. It proves the requested bound for every real $2\le x\le 3000^{2(k+2)}$,
@@ -83,6 +111,16 @@ results are outside this project.
 This is a partial formalization of L4-Pilot-02. The conjectured exponent
 $3/8$ for order four and the general conjecture remain open in this work.
 
+## UNVERIFIED analytic inputs and future work
+
+The enclosure of the actual derivatives at the pole, including the equivalent
+Stieltjes-constant enclosures, remains UNVERIFIED in Lean. So do the global
+statements of Theorem I and Theorem II without their hypotheses. See
+[INPUTS.md](INPUTS.md) for the six distinct propositions. Independent numerical
+computations supply evidence for the input intervals. They do not enter the
+Lean proofs. The full supremum table at other starting points is also outside
+the formalization.
+
 ## Verification
 
 Use the Lean release in `lean-toolchain`, the locked Mathlib dependencies,
@@ -103,10 +141,12 @@ python3 scripts/query.py | lake env lean --stdin
 lake comparator
 ```
 
-Both entry modules contain proofs and share the definitions and lemmas in
-`Bounds`. The comparator checks the 15 declared interfaces and the solution
-against the permitted kernel dependencies. Each local module is replayed
-with leanchecker. These checks validate implications with exactly the
-premises written in their types. They cannot establish the premises.
+The reference file imports only Mathlib and contains complete proofs.
+The implementation is split across the Bounds modules. Both use the same
+mathematical approach. The comparator checks the nine interfaces marked Yes,
+including all four core requirements. The other ten results are additional
+Solution declarations. All nineteen are queried for kernel dependencies and
+all local Lean modules undergo replay. Proof checking validates each implication
+with its written premises.
 
 Licensed under Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).

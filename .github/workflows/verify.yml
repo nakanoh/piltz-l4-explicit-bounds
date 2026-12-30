@@ -21,6 +21,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
 
       - name: Load dedicated Bubblewrap AppArmor profile
         run: |
@@ -32,9 +33,7 @@ jobs:
           bwrap --unshare-all --ro-bind / / --dev /dev --proc /proc -- /usr/bin/true
 
       - name: Verify all tracked file hashes
-        run: |
-          sha256sum -c SHA256SUMS
-          diff -u <(git ls-files | grep -vx SHA256SUMS | LC_ALL=C sort) <(cut -c67- SHA256SUMS | LC_ALL=C sort)
+        run: bash scripts/check-hashes.sh
 
       - name: Check five metadata requirements and Lean sources
         run: /usr/bin/python3 scripts/verify.py
@@ -62,7 +61,9 @@ jobs:
         run: lake env bash scripts/replay.sh
 
       - name: Print axioms and analytic inputs
-        run: python3 scripts/query.py | lake env lean --stdin
+        run: |
+          python3 scripts/query.py | lake env lean --stdin | tee "$RUNNER_TEMP/axioms.log"
+          python3 scripts/check-dependencies.py "$RUNNER_TEMP/axioms.log"
 
       - name: Compare statements and check the kernel in Bubblewrap
         run: |
