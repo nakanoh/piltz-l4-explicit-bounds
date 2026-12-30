@@ -14,18 +14,6 @@ The recursion fuel is sufficient even if each interval is a singleton.
 namespace Explicit
 open Finset
 
-def chunks (f : ℕ → ℕ) (n : ℕ) : ℕ → ℕ → ℕ
-  | 0, _ => 0
-  | r+1, i =>
-    if n < i then 0 else
-    let q := n / i
-    let j := n / q
-    (j + 1 - i) * f q + chunks f n r (j+1)
-
-def box : ℕ → ℕ → ℕ
-  | 0, n => n
-  | k+1, n => chunks (box k) n n 1
-
 theorem chunk_sum (f : ℕ → ℕ) (n r i : ℕ) (hi : 0 < i) (hf : n < i+r) :
     chunks f n r i = ∑ a ∈ Icc i n, f (n/a) := by
   induction r generalizing i with

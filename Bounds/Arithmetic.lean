@@ -50,4 +50,19 @@ theorem sumStep (k n : ℕ) :
     obtain ⟨_,rfl,_⟩ := h
     rfl
 
+/-- Sum whole intervals on which the floor quotient is constant.
+The three natural recursions live together so the kernel comparison
+sees the same generated match declarations in both developments. -/
+def chunks (f : ℕ → ℕ) (n : ℕ) : ℕ → ℕ → ℕ
+  | 0, _ => 0
+  | r+1, i =>
+    if n < i then 0 else
+    let q := n / i
+    let j := n / q
+    (j + 1 - i) * f q + chunks f n r (j+1)
+
+def box : ℕ → ℕ → ℕ
+  | 0, n => n
+  | k+1, n => chunks (box k) n n 1
+
 end Explicit
