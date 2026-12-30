@@ -51,7 +51,7 @@ theorem movedContour (k : ℕ) (x r : ℝ) (hx : 0 < x) (hr : 0 < r) (hr' : r �
     hr hr' countable_empty hm (fun s hs => hd s
       ⟨ball_subset_closedBall hs.1.1, fun hin => hs.1.2 (ball_subset_closedBall hin)⟩)
   unfold piltzMainTerm
-  rw [smul_eq_mul, ha]
+  rw [show ((2 : ℕ) : ℂ) = 2 by norm_num, show ((2 : ℕ) : ℝ) = 2 by norm_num, smul_eq_mul, ha]
 
 private theorem circlePowerBound {x r : ℝ} (hx : 2 ≤ x) (s : ℂ) (hs : ‖s - 1‖ = r) :
     ‖(x:ℂ)^s‖ ≤ x * Real.exp (r * Real.log x) := by

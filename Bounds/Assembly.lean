@@ -21,11 +21,12 @@ and inversion estimates are hypotheses wherever they are used.
 noncomputable section
 namespace Explicit
 
-def Cstar : ℝ := (5 - mainReal 4 2) / W 2
+def Cstar : ℝ := ((5 : ℕ) - mainReal 4 (2 : ℕ)) / W (2 : ℕ)
 def g0 : ℝ := (pa + 1/2)/2
 
 theorem Cstar_eq : Cstar = peak pa pb pc := by
-  rw [Cstar, residue4 2 le_rfl, peak]
+  rw [Cstar, show ((2 : ℕ) : ℝ) = 2 by norm_num,
+    show ((5 : ℕ) : ℝ) = 5 by norm_num, residue4 2 le_rfl, peak]
 
 theorem actual_model {x : ℝ} (hx : 2 ≤ x) :
     piltzError 4 x = model pa pb pc x := by

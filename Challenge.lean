@@ -640,8 +640,8 @@ noncomputable section
 namespace Explicit
 open Complex MeasureTheory
 noncomputable def piltzMainTerm (k : ℕ) (x : ℝ) : ℂ :=
-  (2 * Real.pi * I)⁻¹ *
-    ∮ s in C(1, 1 / 2), riemannZeta s ^ k * (x : ℂ) ^ s / s
+  ((2 : ℕ) * (Real.pi : ℂ) * I)⁻¹ *
+    ∮ s in C(1, 1 / (2 : ℕ)), riemannZeta s ^ k * (x : ℂ) ^ s / s
 noncomputable def piltzError (k : ℕ) (x : ℝ) : ℝ :=
   piltzSummatory k x - (piltzMainTerm k x).re
 def mainReal (k : ℕ) (x : ℝ) := (piltzMainTerm k x).re
@@ -671,9 +671,9 @@ private theorem core_diff :
     subst s
     norm_num [mem_closedBall] at hs
   exact (poleProduct_diff.differentiableOn.pow 4).div differentiableOn_id hn
-def pa : ℝ := (iteratedDeriv 1 fourthCore 1).re / 2
-def pb : ℝ := (iteratedDeriv 2 fourthCore 1).re / 2
-def pc : ℝ := (iteratedDeriv 3 fourthCore 1).re / 6
+def pa : ℝ := (iteratedDeriv 1 fourthCore 1).re / (2 : ℕ)
+def pb : ℝ := (iteratedDeriv 2 fourthCore 1).re / (2 : ℕ)
+def pc : ℝ := (iteratedDeriv 3 fourthCore 1).re / (6 : ℕ)
 private theorem fourthCauchy (x : ℝ) (hx : 0 < x) :
     piltzMainTerm 4 x =
       iteratedDeriv 3 (fun s : ℂ => fourthCore s * Complex.exp ((Real.log x : ℂ) * s)) 1 / 6 := by
@@ -695,7 +695,8 @@ private theorem fourthCauchy (x : ℝ) (hx : 0 < x) :
     rw [Complex.cpow_def_of_ne_zero hxn, Complex.ofReal_log hx.le,
       Function.update_of_ne hn, smul_eq_mul]
     field_simp
-  rw [piltzMainTerm, hi,
+  rw [piltzMainTerm, show ((2 : ℕ) : ℂ) = 2 by norm_num,
+    show ((2 : ℕ) : ℝ) = 2 by norm_num, hi,
     hf.circleIntegral_one_div_sub_center_pow_smul (by norm_num) 3, smul_eq_mul]
   have hpi : (Real.pi : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr Real.pi_ne_zero
   change _ * (_ * iteratedDeriv 3 f 1) = iteratedDeriv 3 f 1 / 6
@@ -765,7 +766,8 @@ theorem residueCauchy (n : ℕ) (x : ℝ) (hx : 0 < x) :
       Function.update_of_ne hn, smul_eq_mul, mul_pow, one_div]
     refine (inv_mul_cancel_left₀ hpow _).symm.trans ?_
     exact congrArg (fun z : ℂ => ((s - 1) ^ (n+1))⁻¹ * z) (by ring)
-  rw [piltzMainTerm, hi,
+  rw [piltzMainTerm, show ((2 : ℕ) : ℂ) = 2 by norm_num,
+    show ((2 : ℕ) : ℝ) = 2 by norm_num, hi,
     hf.circleIntegral_one_div_sub_center_pow_smul (by norm_num) n, smul_eq_mul]
   have hpi : (Real.pi : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr Real.pi_ne_zero
   have hp : (2 * Real.pi * I : ℂ) ≠ 0 :=
@@ -795,10 +797,11 @@ end
 noncomputable section
 
 namespace Explicit
-def Cstar : ℝ := (5 - mainReal 4 2) / W 2
+def Cstar : ℝ := ((5 : ℕ) - mainReal 4 (2 : ℕ)) / W (2 : ℕ)
 def g0 : ℝ := (pa + 1/2)/2
 theorem Cstar_eq : Cstar = peak pa pb pc := by
-  rw [Cstar, residue4 2 le_rfl, peak]
+  rw [Cstar, show ((2 : ℕ) : ℝ) = 2 by norm_num,
+    show ((5 : ℕ) : ℝ) = 5 by norm_num, residue4 2 le_rfl, peak]
 theorem actual_model {x : ℝ} (hx : 2 ≤ x) :
     piltzError 4 x = model pa pb pc x := by
   change piltzSummatory 4 x - mainReal 4 x = _

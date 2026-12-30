@@ -64,7 +64,8 @@ theorem residueCauchy (n : ℕ) (x : ℝ) (hx : 0 < x) :
       Function.update_of_ne hn, smul_eq_mul, mul_pow, one_div]
     refine (inv_mul_cancel_left₀ hpow _).symm.trans ?_
     exact congrArg (fun z : ℂ => ((s - 1) ^ (n+1))⁻¹ * z) (by ring)
-  rw [piltzMainTerm, hi,
+  rw [piltzMainTerm, show ((2 : ℕ) : ℂ) = 2 by norm_num,
+    show ((2 : ℕ) : ℝ) = 2 by norm_num, hi,
     hf.circleIntegral_one_div_sub_center_pow_smul (by norm_num) n, smul_eq_mul]
   have hpi : (Real.pi : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr Real.pi_ne_zero
   have hp : (2 * Real.pi * I : ℂ) ≠ 0 :=

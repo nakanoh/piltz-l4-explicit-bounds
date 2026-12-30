@@ -50,9 +50,9 @@ private theorem core_diff :
     norm_num [mem_closedBall] at hs
   exact (poleProduct_diff.differentiableOn.pow 4).div differentiableOn_id hn
 
-def pa : ℝ := (iteratedDeriv 1 fourthCore 1).re / 2
-def pb : ℝ := (iteratedDeriv 2 fourthCore 1).re / 2
-def pc : ℝ := (iteratedDeriv 3 fourthCore 1).re / 6
+def pa : ℝ := (iteratedDeriv 1 fourthCore 1).re / (2 : ℕ)
+def pb : ℝ := (iteratedDeriv 2 fourthCore 1).re / (2 : ℕ)
+def pc : ℝ := (iteratedDeriv 3 fourthCore 1).re / (6 : ℕ)
 
 private theorem fourthCauchy (x : ℝ) (hx : 0 < x) :
     piltzMainTerm 4 x =
@@ -75,7 +75,8 @@ private theorem fourthCauchy (x : ℝ) (hx : 0 < x) :
     rw [Complex.cpow_def_of_ne_zero hxn, Complex.ofReal_log hx.le,
       Function.update_of_ne hn, smul_eq_mul]
     field_simp
-  rw [piltzMainTerm, hi,
+  rw [piltzMainTerm, show ((2 : ℕ) : ℂ) = 2 by norm_num,
+    show ((2 : ℕ) : ℝ) = 2 by norm_num, hi,
     hf.circleIntegral_one_div_sub_center_pow_smul (by norm_num) 3, smul_eq_mul]
   have hpi : (Real.pi : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr Real.pi_ne_zero
   change _ * (_ * iteratedDeriv 3 f 1) = iteratedDeriv 3 f 1 / 6

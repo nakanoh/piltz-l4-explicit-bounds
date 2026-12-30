@@ -97,19 +97,19 @@ def fourthCore (s : ℂ) := (poleProduct s)^4 / s
 [`pa`](Bounds/Residue.lean)
 
 ```lean
-def pa : ℝ := (iteratedDeriv 1 fourthCore 1).re / 2
+def pa : ℝ := (iteratedDeriv 1 fourthCore 1).re / (2 : ℕ)
 ```
 
 [`pb`](Bounds/Residue.lean)
 
 ```lean
-def pb : ℝ := (iteratedDeriv 2 fourthCore 1).re / 2
+def pb : ℝ := (iteratedDeriv 2 fourthCore 1).re / (2 : ℕ)
 ```
 
 [`pc`](Bounds/Residue.lean)
 
 ```lean
-def pc : ℝ := (iteratedDeriv 3 fourthCore 1).re / 6
+def pc : ℝ := (iteratedDeriv 3 fourthCore 1).re / (6 : ℕ)
 ```
 
 [`poly`](Bounds/Sharp.lean)

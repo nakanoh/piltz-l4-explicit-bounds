@@ -16,8 +16,8 @@ namespace Explicit
 open Complex MeasureTheory
 
 noncomputable def piltzMainTerm (k : ℕ) (x : ℝ) : ℂ :=
-  (2 * Real.pi * I)⁻¹ *
-    ∮ s in C(1, 1 / 2), riemannZeta s ^ k * (x : ℂ) ^ s / s
+  ((2 : ℕ) * (Real.pi : ℂ) * I)⁻¹ *
+    ∮ s in C(1, 1 / (2 : ℕ)), riemannZeta s ^ k * (x : ℂ) ^ s / s
 
 noncomputable def piltzError (k : ℕ) (x : ℝ) : ℝ :=
   piltzSummatory k x - (piltzMainTerm k x).re
