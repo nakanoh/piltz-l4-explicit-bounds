@@ -1,0 +1,70 @@
+name: Verify
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      LEAN_NUM_THREADS: "2"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out sources
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Load dedicated Bubblewrap AppArmor profile
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap apparmor-profiles apparmor-utils python3-yaml zstd
+          sudo install -m 0644 /usr/share/apparmor/extra-profiles/bwrap-userns-restrict /etc/apparmor.d/bwrap-userns-restrict
+          sudo apparmor_parser -r /etc/apparmor.d/bwrap-userns-restrict
+          bwrap --version
+          bwrap --unshare-all --ro-bind / / --dev /dev --proc /proc -- /usr/bin/true
+
+      - name: Verify all tracked file hashes
+        run: |
+          sha256sum -c SHA256SUMS
+          diff -u <(git ls-files | grep -vx SHA256SUMS | LC_ALL=C sort) <(cut -c67- SHA256SUMS | LC_ALL=C sort)
+
+      - name: Check five metadata requirements and Lean sources
+        run: /usr/bin/python3 scripts/verify.py
+
+      - name: Install the pinned Lean release
+        run: |
+          version=$(cut -d: -f2 lean-toolchain)
+          mkdir -p "$RUNNER_TEMP/lean"
+          curl --fail --location --retry 4 "https://github.com/leanprover/lean4/releases/download/$version/lean-${version#v}-linux.tar.zst" |
+            tar --zstd -x -C "$RUNNER_TEMP/lean" --strip-components=1
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch Mathlib cache
+        run: |
+          lean --version
+          mapfile -t mods < <(sed -nE 's/^(public )?import (Mathlib[.].*)$/\2/p' Bounds/*.lean Challenge.lean Solution.lean | sort -u)
+          lake exe cache get "${mods[@]}"
+
+      - name: Build with warnings as errors
+        run: |
+          ulimit -s 262144
+          lake --wfail build
+
+      - name: Replay every module with leanchecker
+        run: lake env bash scripts/replay.sh
+
+      - name: Print axioms and analytic inputs
+        run: python3 scripts/query.py | lake env lean --stdin
+
+      - name: Compare statements and check the kernel in Bubblewrap
+        run: |
+          ulimit -s 262144
+          lake comparator

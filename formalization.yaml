@@ -1,0 +1,57 @@
+version: "v0.4"
+project:
+  name: piltz-l4-explicit-bounds
+  title: Explicit Piltz divisor bounds under stated analytic hypotheses
+  authors: ["Hirofumi Nakano"]
+  responsible_maintainers: ["Hirofumi Nakano"]
+  repository: https://github.com/nakanoh/piltz-l4-explicit-bounds
+  license: Apache-2.0
+  description: >
+    Partial results related to the Piltz divisor problem. The two global
+    error estimates are conditional. The residue identity, the count
+    estimates and the universal finite cubic-family theorem are proved
+    without any external research estimate.
+repository:
+  url: https://github.com/nakanoh/piltz-l4-explicit-bounds
+  branch: main
+sources:
+  - title: Piltz divisor problem
+    repository: https://github.com/google-deepmind/formal-conjectures
+    commit: d3dbc6f0a6e87ee69238d653b045db30ca5a6c63
+    path: FormalConjectures/Wikipedia/PiltzDivisorProblem.lean
+    blob: 0f13aa0b89f662d2985b5c34c79483029e0b6d15
+    url: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Wikipedia/PiltzDivisorProblem.lean
+    declaration: PiltzDivisorProblem.piltz_divisor_problem
+    relationship: related_partial_result
+  - title: L4-Pilot-02 Theorems I and II
+    archive: FC-scout-l4-pilot02-piltz-20261230.zip
+    sha256: 1c62d975096dd96f61f630adb249f41d1fa58281555cc12ecae4c1489ed7430d
+    path: accepted/PiltzDivisorProblem/proof.md
+    relationship: conditional_formalization
+formalization:
+  language: Lean 4
+  toolchain: leanprover/lean4:v4.36.0
+  mathlib: v4.36.0
+  challenge: Challenge.lean
+  solution: Solution.lean
+  comparator: comparator.json
+  explicit_constants: true
+  permitted_axioms: [propext, Quot.sound, Classical.choice]
+  proves_upstream_conjecture: false
+  unconditional_results:
+    - PiltzL4.cubic
+    - PiltzL4.lower
+    - PiltzL4.rankin
+    - PiltzL4.counting
+    - PiltzL4.balance
+    - PiltzL4.tailMajorant
+    - PiltzL4.rationalWitness
+    - PiltzL4.cubicFamily
+    - PiltzL4.poleAndLow
+    - PiltzL4.theoremIIWide
+    - PiltzL4.theoremIIInitial
+  analytic_inputs:
+    PiltzL4.initialError: [Coeffs]
+    PiltzL4.fourthBudgetFromMoments: [ZetaFourth]
+    PiltzL4.theoremI: [Coeffs, ZetaFourth, LargeInput, HyperbolaInputs]
+    PiltzL4.theoremII: [FinitePerron, ZetaFourth, ZetaSixth]

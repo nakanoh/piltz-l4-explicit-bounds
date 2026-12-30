@@ -1,0 +1,26 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PiltzL4.cubic",
+    "PiltzL4.lower",
+    "PiltzL4.rankin",
+    "PiltzL4.counting",
+    "PiltzL4.balance",
+    "PiltzL4.tailMajorant",
+    "PiltzL4.rationalWitness",
+    "PiltzL4.cubicFamily",
+    "PiltzL4.poleAndLow",
+    "PiltzL4.theoremIIWide",
+    "PiltzL4.theoremIIInitial",
+    "PiltzL4.initialError",
+    "PiltzL4.fourthBudgetFromMoments",
+    "PiltzL4.theoremI",
+    "PiltzL4.theoremII"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

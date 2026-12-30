@@ -1,0 +1,8 @@
+Piltz explicit bounds
+Copyright 2026 Hirofumi Nakano
+
+The ordered divisor recursion, summatory function, circle integral and real
+error definitions are adapted from Formal Conjectures.
+Copyright 2026 The Formal Conjectures Authors
+Licensed under the Apache License, Version 2.0.
+https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Wikipedia/PiltzDivisorProblem.lean
